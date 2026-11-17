@@ -3,7 +3,7 @@ name = "SigmaOS-thermal-manager2"
 tier = 2
 stability = "scaffold"
 language = "rust"
-description = "thermal-manager2 component"
+description = "Thermal Manager thermal manager compatibility layer for SigmaOS"
 upstream = []
 
 [contract]
