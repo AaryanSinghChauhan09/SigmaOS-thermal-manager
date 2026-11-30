@@ -1,16 +1,9 @@
 [component]
-name = "SigmaOS-thermal-manager"
-tier = 2
-stability = "beta"
-language = "shell"
-description = "SigmaOS integration for TLP power/thermal: package management, config deployment, and CLI helpers."
-upstream = []
-
-[contract]
-provides = ["app-manager:thermal-manager"]
-depends_on = []
-
-[maturity]
-status = "Implemented"
-test_evidence = "test.sh: syntax + metadata + isolated-HOME lifecycle checks"
-next_mestone = "Per-app config polish"
+name = "thermal-manager"
+description = "Thermal management and fan control"
+version = "0.1.0"
+license = "GPL-3.0-or-later"
+category = "hardware"
+provides = ["thermal-zones", "fan-control", "fan-curves"]
+depends = []
+entrypoint = "sigmaos-thermal-manager"
