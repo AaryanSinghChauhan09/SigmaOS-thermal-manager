@@ -1,4 +1,6 @@
-use sigmaos_thermal_manager::{CoolingDevice, Fan, FanCurve, FanCurvePoint, FanMode, ThermalManager, ThermalZone};
+use sigmaos_thermal_manager::{
+    CoolingDevice, Fan, FanCurve, FanCurvePoint, FanMode, ThermalManager, ThermalZone,
+};
 use std::path::PathBuf;
 use std::process;
 
@@ -20,7 +22,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     match args[1].as_str() {
         "add-zone" => {
-            if args.len() < 4 { eprintln!("Usage: {} add-zone <id> <name> <critical>", args[0]); process::exit(1); }
+            if args.len() < 4 {
+                eprintln!("Usage: {} add-zone <id> <name> <critical>", args[0]);
+                process::exit(1);
+            }
             let zone = ThermalZone {
                 id: args[2].clone(),
                 name: args[3].clone(),
@@ -35,7 +40,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("Zone added");
         }
         "add-fan" => {
-            if args.len() < 4 { eprintln!("Usage: {} add-fan <id> <name> <zone>", args[0]); process::exit(1); }
+            if args.len() < 4 {
+                eprintln!("Usage: {} add-fan <id> <name> <zone>", args[0]);
+                process::exit(1);
+            }
             let fan = Fan {
                 id: args[2].clone(),
                 name: args[3].clone(),
@@ -53,7 +61,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         "list-zones" => {
             for z in mgr.zones.values() {
-                println!("{} {} - {}C (critical: {}C)", z.id, z.name, z.temperature, z.critical_temp);
+                println!(
+                    "{} {} - {}C (critical: {}C)",
+                    z.id, z.name, z.temperature, z.critical_temp
+                );
             }
         }
         "list-fans" => {
@@ -62,7 +73,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
         }
         "set-fan-mode" => {
-            if args.len() < 4 { eprintln!("Usage: {} set-fan-mode <id> <mode>", args[0]); process::exit(1); }
+            if args.len() < 4 {
+                eprintln!("Usage: {} set-fan-mode <id> <mode>", args[0]);
+                process::exit(1);
+            }
             let mode = match args[3].as_str() {
                 "auto" => FanMode::Auto,
                 "max" => FanMode::Max,
@@ -73,7 +87,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("Fan mode set");
         }
         "update-temp" => {
-            if args.len() < 4 { eprintln!("Usage: {} update-temp <zone> <temp>", args[0]); process::exit(1); }
+            if args.len() < 4 {
+                eprintln!("Usage: {} update-temp <zone> <temp>", args[0]);
+                process::exit(1);
+            }
             mgr.update_temperature(&args[2], args[3].parse()?)?;
             mgr.save()?;
             println!("Temperature updated");

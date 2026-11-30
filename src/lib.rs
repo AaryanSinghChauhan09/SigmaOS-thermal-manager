@@ -112,12 +112,20 @@ impl ThermalManager {
             }
             let content = fs::read_to_string(&state_path)?;
             if let Ok(p) = serde_json::from_str::<Persist>(&content) {
-                for z in p.zones { zones.insert(z.id.clone(), z); }
-                for f in p.fans { fans.insert(f.id.clone(), f); }
+                for z in p.zones {
+                    zones.insert(z.id.clone(), z);
+                }
+                for f in p.fans {
+                    fans.insert(f.id.clone(), f);
+                }
             }
         }
 
-        Ok(Self { zones, fans, state_path })
+        Ok(Self {
+            zones,
+            fans,
+            state_path,
+        })
     }
 
     pub fn save(&self) -> Result<(), ThermalError> {
@@ -126,8 +134,13 @@ impl ThermalManager {
             zones: Vec<&'a ThermalZone>,
             fans: Vec<&'a Fan>,
         }
-        if let Some(parent) = self.state_path.parent() { fs::create_dir_all(parent)?; }
-        let p = Persist { zones: self.zones.values().collect(), fans: self.fans.values().collect() };
+        if let Some(parent) = self.state_path.parent() {
+            fs::create_dir_all(parent)?;
+        }
+        let p = Persist {
+            zones: self.zones.values().collect(),
+            fans: self.fans.values().collect(),
+        };
         fs::write(&self.state_path, serde_json::to_string_pretty(&p)?)?;
         Ok(())
     }
@@ -149,29 +162,44 @@ impl ThermalManager {
     }
 
     pub fn set_fan_mode(&mut self, id: &str, mode: FanMode) -> Result<(), ThermalError> {
-        let fan = self.fans.get_mut(id).ok_or_else(|| ThermalError::FanNotFound(id.to_string()))?;
+        let fan = self
+            .fans
+            .get_mut(id)
+            .ok_or_else(|| ThermalError::FanNotFound(id.to_string()))?;
         fan.mode = mode;
         Ok(())
     }
 
     pub fn set_fan_curve(&mut self, id: &str, curve: FanCurve) -> Result<(), ThermalError> {
-        let fan = self.fans.get_mut(id).ok_or_else(|| ThermalError::FanNotFound(id.to_string()))?;
+        let fan = self
+            .fans
+            .get_mut(id)
+            .ok_or_else(|| ThermalError::FanNotFound(id.to_string()))?;
         fan.curve = Some(curve);
         Ok(())
     }
 
     pub fn update_temperature(&mut self, zone_id: &str, temp: i32) -> Result<(), ThermalError> {
-        let zone = self.zones.get_mut(zone_id).ok_or_else(|| ThermalError::ZoneNotFound(zone_id.to_string()))?;
+        let zone = self
+            .zones
+            .get_mut(zone_id)
+            .ok_or_else(|| ThermalError::ZoneNotFound(zone_id.to_string()))?;
         zone.temperature = temp;
         Ok(())
     }
 
     pub fn zones_above_temp(&self, temp: i32) -> Vec<&ThermalZone> {
-        self.zones.values().filter(|z| z.temperature > temp).collect()
+        self.zones
+            .values()
+            .filter(|z| z.temperature > temp)
+            .collect()
     }
 
     pub fn zones_at_critical(&self) -> Vec<&ThermalZone> {
-        self.zones.values().filter(|z| z.temperature >= z.critical_temp).collect()
+        self.zones
+            .values()
+            .filter(|z| z.temperature >= z.critical_temp)
+            .collect()
     }
 }
 
