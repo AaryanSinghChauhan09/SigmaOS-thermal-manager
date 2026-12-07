@@ -1,6 +1,4 @@
-use sigmaos_thermal_manager::{
-    CoolingDevice, Fan, FanCurve, FanCurvePoint, FanMode, ThermalManager, ThermalZone,
-};
+use sigmaos_thermal_manager::{CoolingDevice, Fan, FanMode, ThermalManager, ThermalZone};
 use std::path::PathBuf;
 use std::process;
 
