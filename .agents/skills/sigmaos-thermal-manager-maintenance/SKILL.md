@@ -1,6 +1,6 @@
 ---
 name: sigmaos-thermal-manager-maintenance
-description: Maintain SigmaOS-thermal-manager (system): Thermal management and fan control
+description: "Maintain SigmaOS-thermal-manager (system): Thermal management and fan control"
 ---
 
 # SigmaOS-thermal-manager Maintenance & Parity Skill
