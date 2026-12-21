@@ -26,5 +26,5 @@ sigmaos-thermal-manager path
 ## See Also
 
 - [SigmaOS-sensor-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-sensor-manager)
-- [SigmaOS-hwmon](https://github.com/AaryanSinghChauhan09/SigmaOS-hwmon)
+- [SigmaOS-hwmon](https://github.com/AaryanSinghChauhan09/SigmaOS-upower)
 - [SigmaOS-fan-control](https://github.com/AaryanSinghChauhan09/SigmaOS-fan-control)
