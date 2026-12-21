@@ -7,3 +7,6 @@ category = "hardware"
 provides = ["thermal-zones", "fan-control", "fan-curves"]
 depends = []
 entrypoint = "sigmaos-thermal-manager"
+
+[maturity]
+status = "implemented"
