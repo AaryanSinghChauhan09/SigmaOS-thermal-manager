@@ -25,6 +25,6 @@ sigmaos-thermal-manager path
 
 ## See Also
 
-- [SigmaOS-sensor-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-sensor-manager)
-- [SigmaOS-hwmon](https://github.com/AaryanSinghChauhan09/SigmaOS-upower)
-- [SigmaOS-fan-control](https://github.com/AaryanSinghChauhan09/SigmaOS-fan-control)
+- [SigmaOS-sensor-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-sensor-manager) — Hardware sensor monitoring
+- [SigmaOS-upower](https://github.com/AaryanSinghChauhan09/SigmaOS-upower) — Power management daemon for SigmaOS — battery, power source, and device power monitoring
+- [SigmaOS-fan-control](https://github.com/AaryanSinghChauhan09/SigmaOS-fan-control) — real fan control via hwmon sysfs
