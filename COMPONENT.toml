@@ -8,5 +8,9 @@ provides = ["thermal-zones", "fan-control", "fan-curves"]
 depends = []
 entrypoint = "sigmaos-thermal-manager"
 
+[contract]
+provides = ["sigmaos-thermal-manager"]
+depends_on = []
+
 [maturity]
 status = "implemented"

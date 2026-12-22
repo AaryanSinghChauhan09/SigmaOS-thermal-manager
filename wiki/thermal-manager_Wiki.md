@@ -6,7 +6,7 @@ Thermal management and fan control
 
 SigmaOS-thermal-manager is a SigmaOS component. **Category:** hardware
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-thermal-manager`
 
 **Depends on:** (none)
 
