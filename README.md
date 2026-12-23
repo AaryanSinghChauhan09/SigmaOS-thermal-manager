@@ -23,6 +23,13 @@ sigmaos-thermal-manager update-temp <zone> <temp>
 sigmaos-thermal-manager path
 ```
 
+## Build & Test
+
+```sh
+cargo build
+cargo test
+```
+
 ## See Also
 
 - [SigmaOS-sensor-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-sensor-manager) — Hardware sensor monitoring
