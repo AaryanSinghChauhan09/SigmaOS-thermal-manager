@@ -2,15 +2,15 @@
 name = "SigmaOS-thermal-manager"
 description = "Thermal management and fan control"
 version = "0.1.0"
+language = "rust"
 license = "GPL-3.0-or-later"
 category = "hardware"
-provides = ["thermal-zones", "fan-control", "fan-curves"]
-depends = []
 entrypoint = "sigmaos-thermal-manager"
 
 [contract]
-provides = ["sigmaos-thermal-manager"]
+provides = ["sigmaos-thermal-manager", "thermal-zones", "fan-control", "fan-curves"]
 depends_on = []
 
 [maturity]
 status = "Implemented"
+test_evidence = "GitHub Actions CI workflow present (.github/workflows)"
